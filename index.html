@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>An Invitation for You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C5A059;
+            --envelope-paper: #f4f1de;
+            --envelope-dark: #e9e2c5;
+            --cream: #FFFDF5;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: #2D2D2D; /* Dark background to make envelope pop */
+            font-family: 'Lato', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* ENVELOPE STYLING */
+        .envelope-wrapper {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+            transition: opacity 0.5s ease;
+        }
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: var(--envelope-paper);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+
+        /* The Flap */
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            z-index: 2;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 110px solid var(--envelope-dark);
+            transform-origin: top;
+            transition: transform 0.5s 0.3s;
+        }
+
+        /* The Pocket */
+        .envelope::after {
+            content: "";
+            position: absolute;
+            z-index: 3;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-bottom: 100px solid var(--envelope-paper);
+            bottom: 0;
+        }
+
+        /* "Open" State Animations */
+        .envelope.open::before {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        /* THE LETTER (Hidden inside) */
+        .letter {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 280px;
+            height: 180px;
+            background: white;
+            z-index: 1;
+            transition: all 0.7s 0.6s ease-in-out;
+            padding: 10px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+
+        /* When opened, letter takes over the screen */
+        .envelope.open .letter {
+            transform: translateY(-120px);
+            height: 400px;
+            width: 350px;
+            left: -25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        /* CONTENT SECTION (Initially Hidden) */
+        #main-content {
+            display: none;
+            background-color: var(--cream);
+            padding: 50px 20px;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        .show-content #main-content {
+            display: block;
+            opacity: 1;
+        }
+
+        .show-content .envelope-wrapper {
+            display: none;
+        }
+
+        h1 { font-family: 'Playfair Display', serif; color: var(--gold); }
+        .btn {
+            background: var(--gold);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 20px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        
+        .pulse {
+            animation: pulse-animation 2s infinite;
+        }
+
+        @keyframes pulse-animation {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-wrapper" id="wrapper">
+        <div class="envelope pulse" id="envelope" onclick="openEnvelope()">
+            <div class="letter">
+                <p style="font-family: 'Playfair Display', serif; font-size: 1.2rem;">An Invitation for Grandma's 80th...</p>
+                <p style="font-size: 0.8rem;">Click to Open</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <header>
+            <h2 style="font-style: italic;">You are cordially invited to</h2>
+            <h1 style="font-size: 3rem;">The 80th Jubilee</h1>
+            <p style="letter-spacing: 3px;">HONORING OUR MATRIARCH</p>
+        </header>
+
+        <section style="max-width: 600px; margin: 40px auto; background: white; padding: 40px; border-radius: 10px;">
+            <p>Eighty years of wisdom, love, and grace. We invite you to a grand celebration of a life well-lived.</p>
+            <hr style="border: 0; border-top: 1px solid #eee; margin: 30px 0;">
+            <h3>Saturday, June 15th</h3>
+            <p>2:00 PM | The Grand Ballroom</p>
+            <p>123 Celebration Way</p>
+            <a href="#" class="btn">RSVP ON GOOGLE FORMS</a>
+        </section>
+
+        <footer style="margin-top: 50px; color: #777;">
+            Please scroll down for photos and more details
+        </footer>
+    </div>
+
+    <script>
+        function openEnvelope() {
+            const env = document.getElementById('envelope');
+            env.classList.remove('pulse');
+            env.classList.add('open');
+
+            // Wait for envelope animation, then switch to main content
+            setTimeout(() => {
+                document.body.classList.add('show-content');
+                window.scrollTo(0, 0);
+            }, 2000); // 2 seconds delay
+        }
+    </script>
+</body>
+</html>
